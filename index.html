@@ -1,1 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yareyaa 数情演習（数学・情報 1,500問）</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-ink: #ffffff;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+    }
 
+    /* 17パターンの季節テーマ */
+    [data-theme="spring-sakura"] { --bg: #fdf6f8; --soft: #fae8ef; --accent: #db2777; --accent-soft: #fce7f3; --border: #f3cddb; }
+    [data-theme="spring-breeze"] { --bg: #f3fbf7; --soft: #e2f5ec; --accent: #059669; --accent-soft: #d1fae5; --border: #b7e4cf; }
+    [data-theme="spring-nanohana"] { --bg: #fefce8; --soft: #fef9c3; --accent: #ca8a04; --accent-soft: #fef08a; --border: #f3e38c; }
+    [data-theme="summer-sea"] { --bg: #f0f9ff; --soft: #e0f2fe; --accent: #0284c7; --accent-soft: #bae6fd; --border: #bae6fd; }
+    [data-theme="summer-ajisai"] { --bg: #f5f3ff; --soft: #ede9fe; --accent: #7c3aed; --accent-soft: #ddd6fe; --border: #d5ccf7; }
+    [data-theme="summer-fireworks"] { --bg: #0f172a; --card: #1e293b; --soft: #334155; --text: #f8fafc; --muted: #cbd5e1; --accent: #f43f5e; --accent-soft: #4c1d2c; --border: #475569; }
+    [data-theme="summer-matcha"] { --bg: #f2fbf5; --soft: #dcfce7; --accent: #16a34a; --accent-soft: #bbf7d0; --border: #bbf7d0; }
+    [data-theme="autumn-momiji"] { --bg: #fff7ed; --soft: #ffedd5; --accent: #ea580c; --accent-soft: #fed7aa; --border: #fdba74; }
+    [data-theme="autumn-tsukimi"] { --bg: #fefce8; --soft: #fef3c7; --accent: #d97706; --accent-soft: #fde68a; --border: #fcd34d; }
+    [data-theme="autumn-cosmos"] { --bg: #fdf4ff; --soft: #fae8ff; --accent: #c026d3; --accent-soft: #f5d0fe; --border: #e879f9; }
+    [data-theme="autumn-chestnut"] { --bg: #faf6f2; --soft: #efe6dc; --accent: #854d0e; --accent-soft: #e7d5c0; --border: #d6c3ad; }
+    [data-theme="winter-snow"] { --bg: #f5f7fa; --soft: #eef2f7; --accent: #2563eb; --accent-soft: #eff6ff; --border: #e2e8f0; }
+    [data-theme="winter-illumination"] { --bg: #0b1220; --card: #162033; --soft: #24334d; --text: #f8fafc; --muted: #cbd5e1; --accent: #38bdf8; --accent-soft: #1e3a5f; --border: #334155; }
+    [data-theme="winter-yuzu"] { --bg: #fffbeb; --soft: #fef3c7; --accent: #eab308; --accent-soft: #fef08a; --border: #fde047; }
+    [data-theme="winter-plum"] { --bg: #fdf2f8; --soft: #fce7f3; --accent: #be185d; --accent-soft: #fbcfe8; --border: #f472b6; }
+    [data-theme="classic-paper"] { --bg: #f7f5ef; --card: #fffdf9; --soft: #ede9de; --text: #22201c; --muted: #645f55; --accent: #334155; --accent-soft: #e2e8f0; --border: #d6d0c2; }
+    [data-theme="theme-off"] { --bg: #ffffff; --card: #ffffff; --soft: #f3f4f6; --text: #111827; --muted: #4b5563; --accent: #111827; --accent-soft: #e5e7eb; --border: #d1d5db; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nav-tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 16px 56px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { background: var(--soft); }
+    button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.danger-outline { color: var(--danger); border-color: #fecaca; background: var(--card); }
+    button.danger-outline:hover { background: var(--danger-soft); }
+
+    .progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .progress-stats { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; font-size: 14px; }
+    .progress-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr)) minmax(220px, 2fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .action-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .count-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+    .tag.id { background: var(--accent-soft); color: var(--accent); }
+    .tag.proof { background: #fef3c7; color: #92400e; }
+    .q-prompt { font-size: 16px; margin: 10px 0 14px; }
+
+    .choices { display: grid; gap: 8px; margin-bottom: 12px; }
+    .choice-btn { text-align: left; width: 100%; }
+    .choice-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+    .fill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .fill-row input { flex: 1; min-width: 200px; }
+
+    details.acc {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: var(--card);
+    }
+    details.acc summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.acc .acc-body {
+      padding: 0 14px 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .status-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+    .status-btn.done.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .status-btn.review.active { background: var(--warn); border-color: var(--warn); color: #fff; }
+
+    .mode-group { display: flex; gap: 6px; margin-bottom: 8px; }
+    .memo-area { width: 100%; min-height: 92px; }
+    .canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .canvas-wrap canvas { display: block; width: 100%; height: 210px; touch-action: none; }
+    .canvas-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .ok-text { color: var(--ok); font-weight: 700; }
+    .ng-text { color: var(--danger); font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 820px) {
+      .filter-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      .topbar, .progress-actions, .filter-row, .action-row, .status-group, .mode-group, .canvas-foot, .no-print {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .card, .q-card { border: 1px solid #999; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-theme="winter-snow">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-title">yareyaa 数情演習</span>
+        <span class="pill">数学1,200・情報300（75ブロック）</span>
+      </div>
+      <div class="nav-tabs">
+        <button id="tabPractice" class="active" type="button">演習問題</button>
+        <button id="tabFormulas" type="button">公式一覧</button>
+        <select id="themeMode" aria-label="テーマモード">
+          <option value="auto">季節自動</option>
+          <option value="manual">手動テーマ</option>
+          <option value="off">テーマオフ</option>
+        </select>
+        <select id="themeSelect" aria-label="17種季節テーマ"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="progress-head">
+        <div class="progress-stats">
+          <strong id="progressText">完了: 0 / 1,500 問 (0%)</strong>
+          <span id="reviewText" class="ng-text">要復習: 0問</span>
+          <span id="loadedText" class="muted">収録: 0問</span>
+          <span id="proofText" class="muted">数学証明: 0 / 50問未満</span>
+        </div>
+        <div class="progress-actions">
+          <button id="exportBtn" type="button">バックアップ保存</button>
+          <button id="importBtn" type="button">読み込み</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+          <button id="shareBtn" type="button">リンク共有</button>
+          <button id="printBtn" type="button">印刷表示</button>
+          <button id="resetBtn" class="danger-outline" type="button">進捗リセット</button>
+        </div>
+      </div>
+      <div class="bar-track"><div id="progressBar" class="bar-fill"></div></div>
+    </section>
+
+    <section id="practiceView">
+      <section class="card">
+        <div class="filter-row">
+          <select id="subjectFilter" aria-label="教科"></select>
+          <select id="unitFilter" aria-label="単元"></select>
+          <select id="levelFilter" aria-label="レベル">
+            <option value="all">全レベル</option>
+            <option value="基礎">基礎</option>
+            <option value="標準">標準</option>
+            <option value="応用">応用</option>
+          </select>
+          <select id="statusFilter" aria-label="ステータス">
+            <option value="all">全ステータス</option>
+            <option value="unsolved">未着手</option>
+            <option value="review">要復習</option>
+            <option value="done">完了</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="ID・単元・キーワード検索" />
+        </div>
+        <div class="action-row">
+          <div class="action-left">
+            <button id="onlyReviewBtn" type="button">要復習だけ表示</button>
+            <button id="onlyProofBtn" type="button">証明・論証のみ</button>
+            <button id="shuffleBtn" type="button">シャッフル</button>
+            <button id="expandAllBtn" type="button">解説をすべて開く</button>
+            <button id="collapseAllBtn" type="button">解説をすべて閉じる</button>
+          </div>
+          <span id="resultCount" class="count-label">0件</span>
+        </div>
+      </section>
+
+      <div id="questionList"></div>
+      <div id="statusLog" class="muted">初期化中...</div>
+    </section>
+
+    <section id="formulasView" class="card" hidden>
+      <h2 style="margin-top:0;">数学・情報 公式＆整理メモ</h2>
+      <div class="formula-grid">
+        <div class="card" style="margin:0;">
+          <strong>数学（二次関数・数列・微積）</strong>
+          <p>$$ax^2+bx+c = a\left(x+\frac{b}{2a}\right)^2 - \frac{b^2-4ac}{4a}$$</p>
+          <p>$$\int_a^b (x-\alpha)(x-\beta)\,dx = -\frac{1}{6}(\beta-\alpha)^3$$</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <strong>情報（計算量・2進数・確率）</strong>
+          <p>線形探索: $O(n)$ / 二分探索: $O(\log_2 n)$</p>
+          <p>$n$ bit 符号なし整数: $0 \sim 2^n - 1$</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 外部データ読み込み口（20問ブロックファイルをここに追加） -->
+  <script>
+    window.QUESTION_BANK = window.QUESTION_BANK || [];
+    window.DATA_MANIFEST = [
+      // 例: "data/math-001.js",
+      // 例: "data/info-001.js"
+    ];
+  </script>
+
+  <script>
+    const SUBJECTS = [
+      { id: "math", name: "数学（Ⅰ〜C）", target: 1200, blocks: 60 },
+      { id: "info", name: "情報", target: 300, blocks: 15 }
+    ];
+
+    const THEMES = [
+      ["winter-snow", "冬・雪原"],
+      ["spring-sakura", "春・桜"],
+      ["spring-breeze", "春・新緑"],
+      ["spring-nanohana", "春・菜の花"],
+      ["summer-sea", "夏・海辺"],
+      ["summer-ajisai", "夏・紫陽花"],
+      ["summer-fireworks", "夏・花火"],
+      ["summer-matcha", "夏・抹茶"],
+      ["autumn-momiji", "秋・紅葉"],
+      ["autumn-tsukimi", "秋・月見"],
+      ["autumn-cosmos", "秋・秋桜"],
+      ["autumn-chestnut", "秋・栗"],
+      ["winter-illumination", "冬・イルミ"],
+      ["winter-yuzu", "冬・柚子"],
+      ["winter-plum", "冬・梅"],
+      ["classic-paper", "定番・紙面"],
+      ["theme-off", "テーマオフ"]
+    ];
+
+    const STORAGE_KEY = "yareyaa_math_info_v1";
+    const BACKUP_FILENAME = "yareyaa-math-info.json";
+    const PROOF_LIMIT = 50;
+
+    const SAMPLE_QUESTIONS = [
+      {
+        id: "M-001",
+        subject: "math",
+        block: 1,
+        unit: "二次関数",
+        level: "基礎",
+        type: "choice",
+        isProof: false,
+        prompt: "二次関数 $f(x) = x^2 - 4x + 7$ の最小値を求めよ。",
+        choices: ["1", "3", "7", "11"],
+        answer: "3",
+        hint: "平方完成して頂点の $y$ 座標を確認する。",
+        explanation: "$f(x) = (x - 2)^2 + 3$ より、$x = 2$ で最小値 $3$。"
+      },
+      {
+        id: "M-002",
+        subject: "math",
+        block: 1,
+        unit: "整数・証明",
+        level: "標準",
+        type: "proof",
+        isProof: true,
+        prompt: "$n$ を整数とするとき、$n^2 - n$ が偶数であることを示せ。",
+        answer: "n(n-1) は連続2整数の積なので必ず偶数",
+        hint: "因数分解して偶奇を考える。",
+        explanation: "$n^2 - n = n(n-1)$ は連続する2整数の積なので、どちらかが必ず偶数。"
+      },
+      {
+        id: "I-001",
+        subject: "info",
+        block: 1,
+        unit: "探索アルゴリズム",
+        level: "基礎",
+        type: "choice",
+        isProof: false,
+        prompt: "整列済み配列から要素を探す二分探索の時間計算量として最も適切なものはどれか。",
+        choices: ["O(1)", "O(\\log n)", "O(n)", "O(n^2)"],
+        answer: "O(\\log n)",
+        hint: "探索範囲が毎回半分になる。",
+        explanation: "比較のたびに候補が半分になるため、最悪計算量は $O(\\log_2 n)$。"
+      }
+    ];
+
+    const defaultState = () => ({
+      view: "practice",
+      subjectFilter: "all",
+      unitFilter: "all",
+      levelFilter: "all",
+      statusFilter: "all",
+      search: "",
+      onlyReview: false,
+      onlyProof: false,
+      shuffled: false,
+      themeMode: "auto",
+      themeKey: "winter-snow",
+      statuses: {},
+      answers: {},
+      notes: {},
+      drawings: {},
+      memoMode: {}
+    });
+
+    function detectSeasonalTheme() {
+      const m = new Date().getMonth() + 1;
+      if (m >= 3 && m <= 5) return "spring-sakura";
+      if (m >= 6 && m <= 8) return "summer-sea";
+      if (m >= 9 && m <= 11) return "autumn-momiji";
+      return "winter-snow";
+    }
+
+    function normalizeText(v) {
+      return String(v ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        return {
+          ...base,
+          ...p,
+          statuses: p.statuses && typeof p.statuses === "object" ? p.statuses : {},
+          answers: p.answers && typeof p.answers === "object" ? p.answers : {},
+          notes: p.notes && typeof p.notes === "object" ? p.notes : {},
+          drawings: p.drawings && typeof p.drawings === "object" ? p.drawings : {},
+          memoMode: p.memoMode && typeof p.memoMode === "object" ? p.memoMode : {}
+        };
+      } catch {
+        return base;
+      }
+    }
+
+    let state = loadState();
+    let questions = [];
+    let shuffleOrder = [];
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        setLog("保存エラー: " + e.message);
+      }
+    }
+
+    function setLog(msg) {
+      const el = document.getElementById("statusLog");
+      if (el) el.textContent = msg;
+    }
+
+    function loadExternalScripts(manifest) {
+      return Promise.all(
+        (manifest || []).map(src => new Promise(resolve => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.onload = () => resolve({ src, ok: true });
+          s.onerror = () => resolve({ src, ok: false });
+          document.head.appendChild(s);
+        }))
+      );
+    }
+
+    function buildBank() {
+      const map = new Map();
+      const raw = [...SAMPLE_QUESTIONS, ...(Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [])];
+      for (const q of raw) {
+        if (!q || !q.id || !q.subject) continue;
+        map.set(q.id, q);
+      }
+      questions = Array.from(map.values());
+    }
+
+    function applyTheme() {
+      let key = state.themeKey;
+      if (state.themeMode === "auto") key = detectSeasonalTheme();
+      if (state.themeMode === "off") key = "theme-off";
+      document.body.setAttribute("data-theme", key);
+      document.getElementById("themeMode").value = state.themeMode;
+      const sel = document.getElementById("themeSelect");
+      sel.value = key;
+      sel.disabled = state.themeMode !== "manual";
+    }
+
+    function applyHash() {
+      const m = (location.hash || "").match(/q=([^&]+)/);
+      if (!m) return;
+      const targetId = decodeURIComponent(m[1]);
+      const found = questions.find(q => q.id === targetId);
+      if (found) {
+        state.subjectFilter = found.subject;
+        state.search = found.id;
+        saveState();
+      }
+    }
+
+    function getSubjectObj() {
+      return SUBJECTS.find(s => s.id === state.subjectFilter) || null;
+    }
+
+    function renderProgress() {
+      const subj = getSubjectObj();
+      const target = subj ? subj.target : SUBJECTS.reduce((a, b) => a + b.target, 0);
+      const scopeQs = subj ? questions.filter(q => q.subject === subj.id) : questions;
+      const done = scopeQs.filter(q => state.statuses[q.id] === "done").length;
+      const review = scopeQs.filter(q => state.statuses[q.id] === "review").length;
+      const pct = target > 0 ? Math.min(100, Math.round((done / target) * 100)) : 0;
+      const proofCount = questions.filter(q => q.subject === "math" && q.isProof).length;
+
+      document.getElementById("progressText").textContent =
+        `完了: ${done} / ${target.toLocaleString()} 問 (${pct}%)`;
+      document.getElementById("reviewText").textContent = `要復習: ${review}問`;
+      document.getElementById("loadedText").textContent = `収録: ${scopeQs.length}問`;
+      const proofEl = document.getElementById("proofText");
+      proofEl.textContent = `数学証明: ${proofCount} / ${PROOF_LIMIT}問未満`;
+      proofEl.className = proofCount >= PROOF_LIMIT ? "ng-text" : "muted";
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderFilters() {
+      const subjSel = document.getElementById("subjectFilter");
+      subjSel.innerHTML = `<option value="all">数学＋情報 (1,500問)</option>` +
+        SUBJECTS.map(s => `<option value="${s.id}">${s.name} (${s.target}問)</option>`).join("");
+      subjSel.value = state.subjectFilter;
+
+      const units = Array.from(new Set(
+        questions
+          .filter(q => state.subjectFilter === "all" || q.subject === state.subjectFilter)
+          .map(q => q.unit)
+          .filter(Boolean)
+      ));
+      const unitSel = document.getElementById("unitFilter");
+      unitSel.innerHTML = `<option value="all">全単元</option>` +
+        units.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+      unitSel.value = units.includes(state.unitFilter) ? state.unitFilter : "all";
+
+      document.getElementById("levelFilter").value = state.levelFilter;
+      document.getElementById("statusFilter").value = state.statusFilter;
+      document.getElementById("searchInput").value = state.search;
+      document.getElementById("onlyReviewBtn").classList.toggle("active", state.onlyReview);
+      document.getElementById("onlyProofBtn").classList.toggle("active", state.onlyProof);
+      document.getElementById("shuffleBtn").classList.toggle("active", state.shuffled);
+    }
+
+    function getFiltered() {
+      const kw = normalizeText(state.search);
+      let list = questions.filter(q => {
+        if (state.subjectFilter !== "all" && q.subject !== state.subjectFilter) return false;
+        if (state.unitFilter !== "all" && q.unit !== state.unitFilter) return false;
+        if (state.levelFilter !== "all" && q.level !== state.levelFilter) return false;
+        const st = state.statuses[q.id] || "unsolved";
+        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+        if (state.onlyReview && st !== "review") return false;
+        if (state.onlyProof && !q.isProof) return false;
+        if (kw) {
+          const hay = normalizeText(`${q.id} ${q.unit || ""} ${q.prompt} ${q.explanation || ""}`);
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      if (state.shuffled) {
+        const orderMap = new Map(shuffleOrder.map((id, i) => [id, i]));
+        list = [...list].sort((a, b) => (orderMap.get(a.id) ?? 999999) - (orderMap.get(b.id) ?? 999999));
+      }
+      return list;
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById("questionList");
+      const items = getFiltered();
+      document.getElementById("resultCount").textContent = `${items.length}件`;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="card muted">該当する問題がありません。<code>data/</code> に20問ブロックを追加するか条件を変更してください。</div>`;
+        return;
+      }
+
+      const subjMap = Object.fromEntries(SUBJECTS.map(s => [s.id, s.name]));
+      listEl.innerHTML = items.map(q => {
+        const st = state.statuses[q.id] || "unsolved";
+        const ans = state.answers[q.id];
+        const mode = state.memoMode[q.id] || "keyboard";
+        const note = state.notes[q.id] || "";
+
+        let answerUi = "";
+        if (q.type === "choice" && Array.isArray(q.choices)) {
+          answerUi = `<div class="choices">` + q.choices.map(c => {
+            const sel = ans?.userAnswer === c ? "selected" : "";
+            return `<button type="button" class="choice-btn ${sel}" data-action="choice" data-qid="${esc(q.id)}" data-val="${esc(c)}">${esc(c)}</button>`;
+          }).join("") + `</div>`;
+        } else if (q.type !== "proof") {
+          answerUi = `
+            <div class="fill-row">
+              <input type="text" data-fill-qid="${esc(q.id)}" value="${esc(ans?.userAnswer || "")}" placeholder="解答を入力して自動採点" />
+              <button type="button" data-action="grade" data-qid="${esc(q.id)}">自動採点</button>
+            </div>`;
+        }
+
+        const resultBadge = ans && q.type !== "proof"
+          ? `<p class="${ans.correct ? "ok-text" : "ng-text"}">${ans.correct ? "正解" : `要復習（正答: ${esc(q.answer)}）`}</p>`
+          : "";
+
+        return `
+          <article class="q-card" id="q-${esc(q.id)}">
+            <div class="q-top">
+              <div class="q-meta">
+                <span class="tag id">${esc(q.id)}</span>
+                <span class="tag">${esc(subjMap[q.subject] || q.subject)}</span>
+                <span class="tag">${esc(q.unit || `ブロック${q.block}`)}</span>
+                <span class="tag">${esc(q.level || "標準")}</span>
+                ${q.isProof ? `<span class="tag proof">証明・論証</span>` : ""}
+              </div>
+              <button type="button" data-action="copy-link" data-qid="${esc(q.id)}">リンクコピー</button>
+            </div>
+            <div class="q-prompt">${esc(q.prompt)}</div>
+            ${answerUi}
+            ${resultBadge}
+            <details class="acc" data-acc="hint">
+              <summary>▶ 着眼点・ヒント</summary>
+              <div class="acc-body">${esc(q.hint || "問題文の条件を整理しよう。")}</div>
+            </details>
+            <details class="acc" data-acc="exp">
+              <summary>▶ 途中式・解説・答</summary>
+              <div class="acc-body">
+                <div><strong>答:</strong> ${esc(q.answer || "")}</div>
+                <div style="margin-top:6px;">${esc(q.explanation || "")}</div>
+              </div>
+            </details>
+            <div class="status-group">
+              <button type="button" class="status-btn ${st === "unsolved" ? "active" : ""}" data-action="status" data-qid="${esc(q.id)}" data-st="unsolved">未着手</button>
+              <button type="button" class="status-btn review ${st === "review" ? "active" : ""}" data-action="status" data-qid="${esc(q.id)}" data-st="review">要復習</button>
+              <button type="button" class="status-btn done ${st === "done" ? "active" : ""}" data-action="status" data-qid="${esc(q.id)}" data-st="done">完了</button>
+            </div>
+            <div class="mode-group">
+              <button type="button" class="${mode === "keyboard" ? "active" : ""}" data-action="mode" data-qid="${esc(q.id)}" data-mode="keyboard">キーボード</button>
+              <button type="button" class="${mode === "canvas" ? "active" : ""}" data-action="mode" data-qid="${esc(q.id)}" data-mode="canvas">手書き</button>
+            </div>
+            ${mode === "keyboard"
+              ? `<textarea class="memo-area" data-note-qid="${esc(q.id)}" placeholder="この問題のメモ（キーボード入力）">${esc(note)}</textarea>`
+              : `<div class="canvas-wrap"><canvas data-canvas-qid="${esc(q.id)}" width="800" height="210"></canvas></div>
+                 <div class="canvas-foot"><button type="button" data-action="clear-canvas" data-qid="${esc(q.id)}">手書き消去</button></div>`
+            }
+          </article>`;
+      }).join("");
+
+      bindQuestionEvents();
+      restoreCanvases();
+      typeset(listEl);
+    }
+
+    function bindQuestionEvents() {
+      const listEl = document.getElementById("questionList");
+      listEl.querySelectorAll("[data-action]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const action = btn.dataset.action;
+          const qid = btn.dataset.qid;
+          const q = questions.find(x => x.id === qid);
+          if (!q) return;
+
+          if (action === "choice") {
+            const correct = normalizeText(btn.dataset.val) === normalizeText(q.answer);
+            state.answers[qid] = { userAnswer: btn.dataset.val, correct };
+            state.statuses[qid] = correct ? "done" : "review";
+            saveState();
+            renderAll();
+          } else if (action === "grade") {
+            const input = listEl.querySelector(`[data-fill-qid="${CSS.escape(qid)}"]`);
+            const val = input ? input.value : "";
+            const okList = [q.answer, ...(q.acceptedAnswers || [])].map(normalizeText);
+            const correct = okList.includes(normalizeText(val));
+            state.answers[qid] = { userAnswer: val, correct };
+            state.statuses[qid] = correct ? "done" : "review";
+            saveState();
+            renderAll();
+          } else if (action === "status") {
+            state.statuses[qid] = btn.dataset.st;
+            saveState();
+            renderProgress();
+            renderQuestions();
+          } else if (action === "mode") {
+            state.memoMode[qid] = btn.dataset.mode;
+            saveState();
+            renderQuestions();
+          } else if (action === "clear-canvas") {
+            delete state.drawings[qid];
+            saveState();
+            renderQuestions();
+          } else if (action === "copy-link") {
+            const url = `${location.origin}${location.pathname}#q=${encodeURIComponent(qid)}`;
+            try { await navigator.clipboard.writeText(url); setLog(`リンクをコピーしました: ${qid}`); }
+            catch { setLog(url); }
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-note-qid]").forEach(ta => {
+        ta.addEventListener("input", () => {
+          state.notes[ta.dataset.noteQid] = ta.value;
+          saveState();
+        });
+      });
+    }
+
+    function restoreCanvases() {
+      document.querySelectorAll("canvas[data-canvas-qid]").forEach(cvs => {
+        const qid = cvs.dataset.canvasQid;
+        const ctx = cvs.getContext("2d");
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#0f172a";
+
+        const saved = state.drawings[qid];
+        if (saved) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+          img.src = saved;
+        }
+
+        let drawing = false;
+        const pos = e => {
+          const r = cvs.getBoundingClientRect();
+          return {
+            x: ((e.clientX - r.left) / Math.max(1, r.width)) * cvs.width,
+            y: ((e.clientY - r.top) / Math.max(1, r.height)) * cvs.height
+          };
+        };
+        cvs.onpointerdown = e => {
+          drawing = true;
+          cvs.setPointerCapture(e.pointerId);
+          const p = pos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        };
+        cvs.onpointermove = e => {
+          if (!drawing) return;
+          const p = pos(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        };
+        cvs.onpointerup = () => {
+          if (!drawing) return;
+          drawing = false;
+          state.drawings[qid] = cvs.toDataURL();
+          saveState();
+        };
+      });
+    }
+
+    function typeset(el) {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function switchView(view) {
+      state.view = view;
+      saveState();
+      document.getElementById("tabPractice").classList.toggle("active", view === "practice");
+      document.getElementById("tabFormulas").classList.toggle("active", view === "formulas");
+      document.getElementById("practiceView").hidden = view !== "practice";
+      document.getElementById("formulasView").hidden = view !== "formulas";
+      if (view === "formulas") typeset(document.getElementById("formulasView"));
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderProgress();
+      renderFilters();
+      renderQuestions();
+      switchView(state.view);
+    }
+
+    (async function init() {
+      const themeSel = document.getElementById("themeSelect");
+      themeSel.innerHTML = THEMES.map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+
+      const results = await loadExternalScripts(window.DATA_MANIFEST);
+      const failed = results.filter(r => !r.ok).map(r => r.src);
+      buildBank();
+      applyHash();
+
+      document.getElementById("tabPractice").onclick = () => switchView("practice");
+      document.getElementById("tabFormulas").onclick = () => switchView("formulas");
+
+      document.getElementById("themeMode").onchange = e => { state.themeMode = e.target.value; saveState(); applyTheme(); };
+      themeSel.onchange = e => { state.themeKey = e.target.value; saveState(); applyTheme(); };
+
+      document.getElementById("subjectFilter").onchange = e => { state.subjectFilter = e.target.value; state.unitFilter = "all"; saveState(); renderAll(); };
+      document.getElementById("unitFilter").onchange = e => { state.unitFilter = e.target.value; saveState(); renderQuestions(); };
+      document.getElementById("levelFilter").onchange = e => { state.levelFilter = e.target.value; saveState(); renderQuestions(); };
+      document.getElementById("statusFilter").onchange = e => { state.statusFilter = e.target.value; saveState(); renderQuestions(); };
+      document.getElementById("searchInput").oninput = e => { state.search = e.target.value; saveState(); renderQuestions(); };
+
+      document.getElementById("onlyReviewBtn").onclick = () => { state.onlyReview = !state.onlyReview; saveState(); renderAll(); };
+      document.getElementById("onlyProofBtn").onclick = () => { state.onlyProof = !state.onlyProof; saveState(); renderAll(); };
+      document.getElementById("shuffleBtn").onclick = () => {
+        state.shuffled = !state.shuffled;
+        shuffleOrder = questions.map(q => q.id).sort(() => Math.random() - 0.5);
+        saveState();
+        renderAll();
+      };
+      document.getElementById("expandAllBtn").onclick = () => document.querySelectorAll("details.acc").forEach(d => d.open = true);
+      document.getElementById("collapseAllBtn").onclick = () => document.querySelectorAll("details.acc").forEach(d => d.open = false);
+
+      document.getElementById("exportBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = BACKUP_FILENAME;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      const fileInput = document.getElementById("importFile");
+      document.getElementById("importBtn").onclick = () => fileInput.click();
+      fileInput.onchange = async e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          renderAll();
+          setLog("バックアップを復元しました。");
+        } catch {
+          setLog("JSONの読み込みに失敗しました。");
+        }
+        fileInput.value = "";
+      };
+
+      document.getElementById("shareBtn").onclick = async () => {
+        const url = `${location.origin}${location.pathname}#q=${encodeURIComponent(state.subjectFilter)}`;
+        try { await navigator.clipboard.writeText(url); setLog("共有URLをコピーしました。"); }
+        catch { setLog(url); }
+      };
+
+      document.getElementById("printBtn").onclick = () => window.print();
+      document.getElementById("resetBtn").onclick = () => {
+        if (!confirm("進捗・解答・メモ・手書きをリセットしますか？")) return;
+        const keepTheme = { themeMode: state.themeMode, themeKey: state.themeKey };
+        state = { ...defaultState(), ...keepTheme };
+        saveState();
+        renderAll();
+        setLog("進捗をリセットしました。");
+      };
+
+      renderAll();
+      setLog(failed.length ? `起動完了（未作成データ: ${failed.join(", ")}）` : `起動完了（収録 ${questions.length} 問）`);
+    })();
+  </script>
+</body>
+</html>
